@@ -196,7 +196,7 @@ bool MuxStreams(std::string& dest_fname, const std::string& src_fname)
         {
             Glib::RefPtr<Gtk::FileFilter> f = Gtk::FileFilter::create();
             f->set_name(_("Audio for DVD") + std::string(" (mp2/mpa, ac3, dts or 16bit lpcm)"));
-            FillSoundFilter(*f);
+            FillSoundFilter(*f.operator->());
             a_btn.add_filter(f);
         }
 

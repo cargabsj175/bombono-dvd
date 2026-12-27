@@ -39,7 +39,6 @@
 #include <mlib/regex.h>
 #include <boost/lexical_cast.hpp>
 
-#include <gtk/gtkversion.h>
 
 #include <strings.h> // strcasecmp()
 

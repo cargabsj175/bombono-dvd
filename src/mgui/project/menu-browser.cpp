@@ -43,7 +43,6 @@
 #include <mlib/sdk/logger.h>
 #include <mlib/sigc.h>
 
-#include <gtk/gtkversion.h>
 
 namespace Project
 {
