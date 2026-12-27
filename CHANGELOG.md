@@ -19,6 +19,8 @@
 - **build:** update packaging metadata and README requirements to gtk3/gtkmm3
 - Update `APROJECT_VERSION` to 2.0.0
 - Fix dangling GLib list handles from `std::vector` returns in gtkmm3
+- Port from `libxml++-2.6` to `libxml++-3.0` (`add_child_element`,
+  `get_first_child_text`, `set_first_child_text`)
 
 ## [1.2.5] - 2026-12-27
 
