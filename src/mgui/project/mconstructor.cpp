@@ -446,7 +446,7 @@ static void OnContentPageAdd(Gtk::Widget* , guint page_num)
     }
 }
 
-static void OnMenuNotebookSwitch(GtkNotebookPage* , guint page_num)
+static void OnMenuNotebookSwitch(Gtk::Widget* , guint page_num)
 {
     ConstructorApp& app = Application();
     app.BookContent().set_current_page(page_num);
@@ -656,12 +656,6 @@ void MuxAddStreams(const std::string& src_fname)
 
 //////////////////////////////////////////////////
 
-static void OnMenuSR(Gtk::Requisition* req)
-{
-    if( req->width )
-        req->width += 30;
-}
-
 ConstructorApp::ConstructorApp(): askSaveOnExit(true), isProjectChanged(false)
 {
     Add(win, vBox);
@@ -752,7 +746,6 @@ ConstructorApp::ConstructorApp(): askSaveOnExit(true), isProjectChanged(false)
         // - вообще, глобальное меню (апплет "Indicator Applet AppMenu") реализовано за счет сокрытия 
         //   первого локального GtkMenuBar, причем информация о изменении статуса локального приходит 
         //   через DBus; поэтому заранее про размер не рассчитать (ворачивается 0)
-        main_bar.signal_size_request().connect(&OnMenuSR);
 
         // *
         // Высота вкладок (по крайней мере в Clearlooks) чуть больше, чем у меню (Menubar);
@@ -765,10 +758,6 @@ ConstructorApp::ConstructorApp(): askSaveOnExit(true), isProjectChanged(false)
         bookTabs.set_name("MenuNotebook");
         bookTabs.set_show_border(false);
 
-        bookTabs.property_homogeneous() = true;
-        //nbook.property_tab_border()  = 5;
-        bookTabs.property_tab_hborder() = 5;
-        bookTabs.property_tab_vborder() = 1;
 
         sig::connect(bookTabs.signal_draw(), 
                      bb::bind(&EraseTabLineOnDraw, boost::ref(bookTabs), _1, true, (Gtk::Notebook*)0));
@@ -851,7 +840,7 @@ void SetTabName(Gtk::Notebook& nbook, const std::string& name, int pos)
 void ConstructorApp::SetTabName(const std::string& name, int pos)
 {
     Project::SetTabName(bookTabs, name, pos);
-    GetNthGo(*this, pos)->add(NewManaged<Gtk::Label>(name, Gtk::ALIGN_LEFT, Gtk::ALIGN_CENTER, true));
+    GetNthGo(*this, pos)->add(NewManaged<Gtk::Label>(name, Gtk::ALIGN_START, Gtk::ALIGN_CENTER, true));
 }
 
 static bool UpdateAppSizes(GdkEventConfigure* event)
@@ -958,7 +947,7 @@ void RunConstructor(const std::string& prj_file_name, bool ask_save_on_exit)
         ConstructorApp& app = Application();
         app.askSaveOnExit = ask_save_on_exit;
     
-        std::list<RefPtr<Gdk::Pixbuf> > pix_lst;
+        std::vector<RefPtr<Gdk::Pixbuf> > pix_lst;
         static const fs::directory_iterator end_itr;
         for( fs::directory_iterator itr(DataDirPath("bmd-icons"));
             itr != end_itr; ++itr )

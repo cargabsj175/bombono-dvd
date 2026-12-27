@@ -259,16 +259,16 @@ static void SetFilter(Gtk::FileChooserWidget& fcw, FCWFilterType typ)
     switch( typ )
     {
     case fftALL_FORMATS:
-        AddAllFormatsFilter(*ff);
+        AddAllFormatsFilter(*ff.operator->());
         break;
     case fftVIDEO:
-        AddVideoFilter(*ff);
+        AddVideoFilter(*ff.operator->());
         break;
     case fftDVD_SOUND:
-        FillSoundFilter(*ff);
+        FillSoundFilter(*ff.operator->());
         break;
     case fftIMAGES:
-        AddImagesFilter(*ff);
+        AddImagesFilter(*ff.operator->());
         break;
     case fftALL:
         ff->add_pattern("*");

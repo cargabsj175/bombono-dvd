@@ -580,7 +580,7 @@ AsyncRunner::AsyncRunner(const std::string& addr, IOJobPtr ij_)
     dlg = MakeDialog(dlg_title.c_str(), 400, -1, 0);
 
     Gtk::ProgressBar& prg_bar = NewManaged<Gtk::ProgressBar>();
-    Gtk::VBox& box = *dlg->get_vbox();
+    Gtk::Box& box = *dlg->get_vbox();
     PackStart(box, prg_bar);
 
     cancellable = Gio::Cancellable::create();

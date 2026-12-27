@@ -675,7 +675,7 @@ Gtk::Toolbar& PackToolbar(MEditorArea& editor, Gtk::VBox& lct_box)
     // * управление шрифтами
     ActionFunctor on_font_change = MakeToolbarFunctor(bb::bind(&FontNameChanged, boost::ref(editor), false));
     {
-        std::string def_font = tbar.get_style()->get_font().get_family().raw();
+        std::string def_font = tbar.get_pango_context()->get_font_description().get_family().raw();
         // * семейства
         Gtk::ComboBoxEntryText& fonts_ent = edt_tbar.fontFmlEnt;
         Str::PList lst = GetFamiliesList(tbar.get_toplevel()->get_pango_context());

@@ -100,12 +100,12 @@ struct Color
 
 Color ShadeColor(const Color& clr, double shade_rat);
 
-void SetColor(RefPtr<Context>& cr, const RGBA::Pixel& pxl);
-void SetColor(RefPtr<Context>& cr, const unsigned int rgba);
-void SetColor(RefPtr<Context>& cr, const Color& clr);
+void SetColor(const RefPtr<Context>& cr, const RGBA::Pixel& pxl);
+void SetColor(const RefPtr<Context>& cr, const unsigned int rgba);
+void SetColor(const RefPtr<Context>& cr, const Color& clr);
 
 // установить цвет с яркостью shade
-inline void SetColor(RefPtr<Context>& cr, const Color& clr, double shade)
+inline void SetColor(const RefPtr<Context>& cr, const Color& clr, double shade)
 {
     SetColor(cr, ShadeColor(clr, shade));
 }

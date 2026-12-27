@@ -37,27 +37,77 @@
 #include <mlib/filesystem.h>     // fs::exists()
 
 #include <gtk/gtklabel.h> // GTK_IS_LABEL()
+#include <algorithm>
 
 
-#define GetStyleColor_Impl(ClrType, ClrName)    \
-RGBA::Pixel GetStyleColor ## ClrName(Gtk::StateType typ, Gtk::Widget& wdg)  \
-{ \
-    GtkStyle* style = wdg.get_style()->gobj();  \
-    GdkColor* clr_pack = style->ClrType;        \
-  \
-    GdkColor& clr = clr_pack[typ];              \
-    return RGBA::Pixel( GColorToCType(clr.red), GColorToCType(clr.green), GColorToCType(clr.blue) );    \
-} \
-/**/
+static Gtk::StateFlags ToStateFlags(Gtk::StateType typ)
+{
+    switch( typ )
+    {
+    case Gtk::STATE_INSENSITIVE: return Gtk::STATE_FLAG_INSENSITIVE;
+    case Gtk::STATE_PRELIGHT:    return Gtk::STATE_FLAG_PRELIGHT;
+    case Gtk::STATE_SELECTED:    return Gtk::STATE_FLAG_SELECTED;
+    default:                     return Gtk::STATE_FLAG_NORMAL;
+    }
+}
 
-GetStyleColor_Impl(fg,    Fg)
-GetStyleColor_Impl(bg,    Bg)
-GetStyleColor_Impl(light, Light)
-GetStyleColor_Impl(dark,  Dark)
-GetStyleColor_Impl(mid,   Mid)
-GetStyleColor_Impl(text,  Text)
-GetStyleColor_Impl(base,  Base)
-GetStyleColor_Impl(text_aa, Text_aa)
+static RGBA::Pixel RGBAToPixel(const Gdk::RGBA& clr)
+{
+    return RGBA::Pixel( RGBA::Pixel::ClrType(clr.get_red()*255 + 0.5),
+                        RGBA::Pixel::ClrType(clr.get_green()*255 + 0.5),
+                        RGBA::Pixel::ClrType(clr.get_blue()*255 + 0.5),
+                        RGBA::Pixel::ClrType(clr.get_alpha()*255 + 0.5) );
+}
+
+static RGBA::Pixel MixPixel(const RGBA::Pixel& pxl, int delta)
+{
+    using RGBA::Pixel;
+    auto mix = [delta](Pixel::ClrType v) -> Pixel::ClrType
+        { int r = int(v) + delta; return Pixel::ClrType(std::max(0, std::min(255, r))); };
+    return RGBA::Pixel( mix(pxl.red), mix(pxl.green), mix(pxl.blue), pxl.alpha );
+}
+
+RGBA::Pixel GetStyleColorFg(Gtk::StateType typ, Gtk::Widget& wdg)
+{
+    return RGBAToPixel( wdg.get_style_context()->get_color(ToStateFlags(typ)) );
+}
+
+RGBA::Pixel GetStyleColorBg(Gtk::StateType typ, Gtk::Widget& wdg)
+{
+    return RGBAToPixel( wdg.get_style_context()->get_background_color(ToStateFlags(typ)) );
+}
+
+RGBA::Pixel GetStyleColorLight(Gtk::StateType typ, Gtk::Widget& wdg)
+{
+    return MixPixel(GetStyleColorBg(typ, wdg), 60);
+}
+
+RGBA::Pixel GetStyleColorDark(Gtk::StateType typ, Gtk::Widget& wdg)
+{
+    return MixPixel(GetStyleColorBg(typ, wdg), -60);
+}
+
+RGBA::Pixel GetStyleColorMid(Gtk::StateType typ, Gtk::Widget& wdg)
+{
+    return MixPixel(GetStyleColorBg(typ, wdg), -30);
+}
+
+RGBA::Pixel GetStyleColorText(Gtk::StateType typ, Gtk::Widget& wdg)
+{
+    return GetStyleColorFg(typ, wdg);
+}
+
+RGBA::Pixel GetStyleColorBase(Gtk::StateType typ, Gtk::Widget& wdg)
+{
+    return GetStyleColorBg(typ, wdg);
+}
+
+RGBA::Pixel GetStyleColorText_aa(Gtk::StateType typ, Gtk::Widget& wdg)
+{
+    RGBA::Pixel pxl = GetStyleColorFg(typ, wdg);
+    pxl.alpha = pxl.alpha/2;
+    return pxl;
+}
 
 void ge_shade_color(const CR::Color *base, gdouble shade_ratio, CR::Color *composite);
 
@@ -98,19 +148,19 @@ Color ShadeColor(const Color& clr, double shade_rat)
 }
 
 // SetColor
-void SetColor(RefPtr<Context>& cr, const RGBA::Pixel& pxl)
+void SetColor(const RefPtr<Context>& cr, const RGBA::Pixel& pxl)
 {
     cr->set_source_rgba( pxl.FromQuant(pxl.red),  pxl.FromQuant(pxl.green),
                          pxl.FromQuant(pxl.blue), pxl.FromQuant(pxl.alpha) );
 }
 
-void SetColor(RefPtr<Context>& cr, const unsigned int rgba)
+void SetColor(const RefPtr<Context>& cr, const unsigned int rgba)
 {
     RGBA::Pixel pxl(rgba);
     SetColor(cr, pxl);
 }
 
-void SetColor(RefPtr<Context>& cr, const Color& clr)
+void SetColor(const RefPtr<Context>& cr, const Color& clr)
 {
     cr->set_source_rgba( clr.r, clr.g, clr.b, clr.a );
 }
@@ -351,7 +401,7 @@ bool RunFileDialog(const char* title, bool open_file, Str::List& chosen_paths,
             boost_foreach( const std::string& glob_pat, ff.extPatLst )
             {
                 //gff->add_pattern(ext);
-                AddGlobFilter(*gff, glob_pat);
+                AddGlobFilter(*gff.operator->(), glob_pat);
             }
 
             dialog.add_filter(gff);

@@ -416,7 +416,7 @@ static void SetTransData(VideoItem vi, DVDDims dd, int vrate)
 
 // :TODO: использовать fe::range<> нельзя, потому что он не хранит копию временного ListHandle_Path,
 // а только его итераторы (которые по выходу из функции становятся недействительными)
-Gtk::TreeSelection::ListHandle_Path AllSelected(Gtk::TreeView& brw)
+std::vector<Gtk::TreePath> AllSelected(Gtk::TreeView& brw)
 {
     return brw.get_selection()->get_selected_rows();
 }
