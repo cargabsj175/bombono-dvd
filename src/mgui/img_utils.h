@@ -130,7 +130,7 @@ class VideoArea: protected ImageCanvas
 
         Rect  framPlc;  // положение области в окне
 
-               void  DrawCanvas(Gtk::Widget& wdt, const Rect& expose_rct);
+               void  DrawCanvas(const Cairo::RefPtr<Cairo::Context>& cr, const Rect& draw_rct);
                      // обновиться при смене размеров окна
                void  OnConfigure(const Point& win_sz, bool force_init = false);
     virtual    void  DoOnConfigure(bool is_update) = 0;
@@ -156,7 +156,7 @@ class DisplayArea: public Gtk::DrawingArea
                            queue_draw();
                        }
 
-         virtual bool  on_expose_event(GdkEventExpose* event);
+         virtual bool  on_draw(const Cairo::RefPtr<Cairo::Context>& cr);
          virtual bool  on_configure_event(GdkEventConfigure* event);
 };
 

@@ -385,18 +385,17 @@ RefPtr<Gdk::Pixbuf> VideoArea::FramePixbuf()
     return MakeSubPixbuf(CanvasPixbuf(), framPlc.Size());
 }
 
-void VideoArea::DrawCanvas(Gtk::Widget& wdt, const Rect& expose_rct)
+void VideoArea::DrawCanvas(const Cairo::RefPtr<Cairo::Context>& cr, const Rect& draw_rct)
 {
-    Rect drw_rct = Intersection(framPlc, expose_rct);
+    Rect drw_rct = Intersection(framPlc, draw_rct);
     if( !drw_rct.IsNull() )
     {
-        Rect src_rct = drw_rct - framPlc.A();
-
-        RefPtr<Gdk::Window> p_win = wdt.get_window();
-        p_win->draw_pixbuf(wdt.get_style()->get_black_gc(), CanvasPixbuf(),
-                           src_rct.lft, src_rct.top,
-                           drw_rct.lft, drw_rct.top, drw_rct.Width(), drw_rct.Height(), 
-                           Gdk::RGB_DITHER_NORMAL, 0, 0);
+        cr->save();
+        cr->rectangle(drw_rct.lft, drw_rct.top, drw_rct.Width(), drw_rct.Height());
+        cr->clip();
+        Gdk::Cairo::set_source_pixbuf(cr, CanvasPixbuf(), framPlc.lft, framPlc.top);
+        cr->paint();
+        cr->restore();
     }
 }
 
@@ -430,10 +429,10 @@ Rect VideoArea::CalcFramPlc(const Point& win_sz)//int wdh, int hgt)
     return FitIntoRect(win_sz, GetAspectRadio());
 }
 
-bool DisplayArea::on_expose_event(GdkEventExpose* event)
+bool DisplayArea::on_draw(const Cairo::RefPtr<Cairo::Context>& cr)
 {
-    GetVA().DrawCanvas(*this, MakeRect(event->area));
-    return true;
+    GetVA().DrawCanvas(cr, Rect(0, 0, get_width(), get_height()));
+    return MyParent::on_draw(cr);
 }
 
 bool DisplayArea::on_configure_event(GdkEventConfigure* event)

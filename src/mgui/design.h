@@ -33,7 +33,7 @@ typedef unsigned int uint;
 inline void SetVideoBackground(Gtk::Widget& wdt)
 {
     // сменим цвет чтоб отделить виджет
-    wdt.modify_bg(Gtk::STATE_NORMAL, Gdk::Color("light grey")); // устанавливается при "реализации" виджета
+    wdt.override_background_color(Gdk::RGBA("light grey")); // устанавливается при "реализации" виджета
 }
 
 //

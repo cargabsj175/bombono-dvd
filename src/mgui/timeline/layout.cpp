@@ -352,18 +352,19 @@ bool TrackLayout::on_key_press_event(GdkEventKey* event)
 // svg
 //#include <mgui/sdk/cairo_utils.h>
 
-bool TrackLayout::on_expose_event(GdkEventExpose* event)
+bool TrackLayout::on_draw(const Cairo::RefPtr<Cairo::Context>& cr)
 {
-    RefPtr<Gdk::Window> p_win = get_bin_window();
-    Cairo::RefPtr<Cairo::Context> cr = p_win->create_cairo_context();
+    double x1, y1, x2, y2;
+    cr->get_clip_extents(x1, y1, x2, y2);
+    Rect draw_rct((int)x1, (int)y1, (int)x2, (int)y2);
 //     Cairo::RefPtr<Cairo::Context> cr = CreateSVGCairoContext("../TrackLayout", sz);
 
-    Timeline::RenderSvc svc(cr, *this, DRect(MakeRect(event->area)));
+    Timeline::RenderSvc svc(cr, *this, DRect(draw_rct));
     svc.FormLayout();
 
     // даем отрисоваться родителю, иначе некоторые потомки-виджеты, не имеющие
     // своего окна, не будут отрисовываться (кнопки, например; а для поля ввода - никакой разницы)
-    return MyParent::on_expose_event(event);
+    return MyParent::on_draw(cr);
 }
 
 void SetNonActiveButton(Gtk::Button& btn, const char* style_name)

@@ -242,8 +242,8 @@ Rect GetAllocation(Gtk::Widget& wdg)
     return MakeRect(*wdg.get_allocation().gobj());
 }
 
-static bool EraseTabLineOnExpose(Gtk::Notebook& nbook, GdkEventExpose* event, bool erase_down,
-                                 Gtk::Notebook* book_tabs)
+static bool EraseTabLineOnDraw(Gtk::Notebook& nbook, const Cairo::RefPtr<Cairo::Context>& cr,
+                               bool erase_down, Gtk::Notebook* book_tabs)
 {
     Rect plc = GetAllocation(nbook);
     if ( !plc.IsNull() )
@@ -263,19 +263,17 @@ static bool EraseTabLineOnExpose(Gtk::Notebook& nbook, GdkEventExpose* event, bo
             plc.rgt = std::min(plc.rgt, GetAllocation(*book_tabs).rgt)-1;
             plc.btm = plc.top+2;
         }
-        if ( plc.Intersects(MakeRect(event->area)) )
-        {
-            Cairo::RefPtr<Cairo::Context> cr = nbook.get_window()->create_cairo_context();
-            cr->set_line_width(2.0);
-            CR::SetColor(cr, GetBGColor(nbook));
+        cr->save();
+        cr->set_line_width(2.0);
+        CR::SetColor(cr, GetBGColor(nbook));
 
-            double y = plc.top + 1;
-            cr->move_to(plc.lft, y);
-            cr->line_to(plc.rgt, y);
-            cr->stroke();
-        }
+        double y = plc.top + 1;
+        cr->move_to(plc.lft, y);
+        cr->line_to(plc.rgt, y);
+        cr->stroke();
+        cr->restore();
     }
-    return true;
+    return false;
 }
 
 static void HookUpURLs()
@@ -772,11 +770,11 @@ ConstructorApp::ConstructorApp(): askSaveOnExit(true), isProjectChanged(false)
         bookTabs.property_tab_hborder() = 5;
         bookTabs.property_tab_vborder() = 1;
 
-        sig::connect(bookTabs.signal_expose_event(), 
-                     bb::bind(&EraseTabLineOnExpose, boost::ref(bookTabs), _1, true, (Gtk::Notebook*)0));
+        sig::connect(bookTabs.signal_draw(), 
+                     bb::bind(&EraseTabLineOnDraw, boost::ref(bookTabs), _1, true, (Gtk::Notebook*)0));
         //bookCont.set_show_border(false);
-        sig::connect(bookCont.signal_expose_event(),
-                     bb::bind(&EraseTabLineOnExpose, boost::ref(bookCont), _1, false, &bookTabs));
+        sig::connect(bookCont.signal_draw(),
+                     bb::bind(&EraseTabLineOnDraw, boost::ref(bookCont), _1, false, &bookTabs));
 
         // * размер исходников
         Gtk::Label& lbl = PackStart(hbox, szBar.szLbl);

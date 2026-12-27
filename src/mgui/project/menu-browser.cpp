@@ -758,7 +758,7 @@ void PackMenusWindow(Gtk::Container& contr, RefPtr<MenuStore> ms, RefPtr<MediaSt
 
         // * группа кнопок
         Gtk::EventBox& eb = NewManaged<Gtk::EventBox>();
-        eb.modify_bg(Gtk::STATE_NORMAL, Gdk::Color("white")); // устанавливается при "реализации" виджета
+        eb.override_background_color(Gdk::RGBA("white")); // устанавливается при "реализации" виджета
         vbox.pack_start(eb, Gtk::PACK_SHRINK);
 
         Gtk::Alignment& alg = Add(eb, NewPaddingAlg(0, 0, 2, 2));
