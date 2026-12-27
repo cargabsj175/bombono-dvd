@@ -30,16 +30,16 @@
 #define CHANGED_ID "changed_id"
 
 
-/** Find an entry in the GtkComboBoxEntry by its text value, and set
+/** Find an entry in the GtkComboBox by its text value, and set
  *  the widget to that value.  This function also records the index of
  *  that text value for use when the user leaves the widget.
  *
- *  @param cbe A pointer to a GtkComboBoxEntry widget.
+ *  @param cbe A pointer to a GtkComboBox widget.
  *
  *  @param text The entry text to find in the model of the combo box
  *  entry. */
 void
-gnc_cbe_set_by_string(GtkComboBoxEntry *cbe,
+gnc_cbe_set_by_string(GtkComboBox *cbe,
 		      const gchar *text)
 {
   GtkTreeModel *model;
@@ -55,7 +55,7 @@ gnc_cbe_set_by_string(GtkComboBoxEntry *cbe,
     return;
   }
 
-  column = gtk_combo_box_entry_get_text_column(cbe);
+  column = gtk_combo_box_get_entry_text_column(cbe);
   do {
     gtk_tree_model_get(model, &iter, column, &tree_string, -1);
     match = g_utf8_collate(text, tree_string) == 0;
@@ -76,16 +76,16 @@ gnc_cbe_set_by_string(GtkComboBoxEntry *cbe,
 }
 
 
-/**  The GtkComboBoxEntry widget has changed its value.  If the widget
+/**  The GtkComboBox widget has changed its value.  If the widget
  *   now points to another valid entry string then record the index of
  *   that string for use when the user leaves the widget.
  *
  *   @param widget Unused.
  *
- *   @param cbe A pointer to a GtkComboBoxEntry widget. */
+ *   @param cbe A pointer to a GtkComboBox widget. */
 static void
 gnc_cbe_changed_cb (GtkComboBox *widget,
-		    GtkComboBoxEntry *cbe)
+		    GtkComboBox *cbe)
 {
   gint index;
 
@@ -116,12 +116,12 @@ static gboolean
 gnc_cbe_match_selected_cb (GtkEntryCompletion *completion,
 			   GtkTreeModel       *comp_model,
 			   GtkTreeIter        *comp_iter,
-			   GtkComboBoxEntry   *cbe)
+			   GtkComboBox   *cbe)
 {
   gint column;
   gchar *text;
 
-  column = gtk_combo_box_entry_get_text_column(cbe);
+  column = gtk_combo_box_get_entry_text_column(cbe);
   gtk_tree_model_get(comp_model, comp_iter, column, &text, -1);
   gnc_cbe_set_by_string(cbe, text);
   g_free(text);
@@ -144,7 +144,7 @@ gnc_cbe_match_selected_cb (GtkEntryCompletion *completion,
 static gboolean
 gnc_cbe_focus_out_cb (GtkEntry *entry,
 		      GdkEventFocus *event,
-		      GtkComboBoxEntry *cbe)
+		      GtkComboBox *cbe)
 {
   const gchar *text;
   gint index;
@@ -160,7 +160,7 @@ gnc_cbe_focus_out_cb (GtkEntry *entry,
 }
 
 void
-gnc_cbe_add_completion (GtkComboBoxEntry *cbe)
+gnc_cbe_add_completion (GtkComboBox *cbe)
 {
   GtkEntry *entry;
   GtkEntryCompletion *completion;
@@ -182,7 +182,7 @@ gnc_cbe_add_completion (GtkComboBoxEntry *cbe)
 }
 
 void
-gnc_cbe_require_list_item (GtkComboBoxEntry *cbe, gboolean act_on_focus_out)
+gnc_cbe_require_list_item (GtkComboBox *cbe, gboolean act_on_focus_out)
 {
   GtkEntry *entry;
   GtkEntryCompletion *completion;

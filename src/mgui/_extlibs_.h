@@ -45,5 +45,7 @@
 //#include <gtkmm/colorselection.h>
 #include <gtkmm.h>
 
+#include <mgui/sdk/comboboxentrytext.h>
+
 #endif // __MGUI__EXTLIBS__H__
 

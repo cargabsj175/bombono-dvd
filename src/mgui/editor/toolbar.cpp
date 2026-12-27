@@ -371,7 +371,7 @@ static void AppendToToolbarWithAC(Gtk::Toolbar& tbar, Gtk::ComboBoxEntryText& c_
     alg.add(c_ent);
     AppendToToolbar(tbar, alg);
     // автодополнение
-    gnc_cbe_require_list_item(c_ent.gobj(), is_strict);
+    gnc_cbe_require_list_item(GTK_COMBO_BOX(c_ent.gobj()), is_strict);
 }
 
 Str::PList GetFamiliesList(RefPtr<Pango::Context> context)

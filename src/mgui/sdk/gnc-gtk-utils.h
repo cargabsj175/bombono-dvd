@@ -43,10 +43,10 @@ G_BEGIN_DECLS
  @{ 
 */
 
-void gnc_cbe_set_by_string(GtkComboBoxEntry *cbe, const gchar *text);
-void gnc_cbe_add_completion (GtkComboBoxEntry *cbe);
+void gnc_cbe_set_by_string(GtkComboBox *cbe, const gchar *text);
+void gnc_cbe_add_completion (GtkComboBox *cbe);
 /* Murav'jov - act_on_focus_out - not always need this true */
-void gnc_cbe_require_list_item (GtkComboBoxEntry *cbe, gboolean act_on_focus_out);
+void gnc_cbe_require_list_item (GtkComboBox *cbe, gboolean act_on_focus_out);
 
 /** @} */
 
