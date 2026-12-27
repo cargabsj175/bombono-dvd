@@ -33,9 +33,9 @@ void SetScaleSecondary(Gtk::HScale& scl)
     scl.property_can_focus()  = false;
 }
 
-Gtk::Adjustment& CreateAdj(double val, double max, double min, int step)
+Glib::RefPtr<Gtk::Adjustment> CreateAdj(double val, double max, double min, int step)
 {
-    return *Gtk::manage(new Gtk::Adjustment(val, min, max, step, 10*step, 0));
+    return Gtk::Adjustment::create(val, min, max, step, 10*step, 0);
 }
 
 void ConfigureSpin(Gtk::SpinButton& btn, double val, double max, double min, int step)

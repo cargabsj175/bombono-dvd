@@ -136,8 +136,8 @@ class TrackLayout: public TrackParent, //public WidgetOwner,
                     // смещение бегунков (scrollbars)
              Point  GetShift() 
                     { 
-                        return Point( (int)TrkHScroll().get_value(), 
-                                      (int)TrkVScroll().get_value() ); 
+                        return Point( (int)TrkHScroll()->get_value(), 
+                                      (int)TrkVScroll()->get_value() ); 
                     }
                     // установка позиции указателя
                int  CurPos() { return trkMon.CurPos(); }
@@ -151,9 +151,9 @@ class TrackLayout: public TrackParent, //public WidgetOwner,
                     // при смене видео заново все загрузить
               void  Rebuild();
                     
-   Gtk::Adjustment& TrkScale()   { return trkScale; }
-   Gtk::Adjustment& TrkHScroll() { return trkHScroll; }
-   Gtk::Adjustment& TrkVScroll() { return trkVScroll; }
+   Glib::RefPtr<Gtk::Adjustment>& TrkScale()   { return trkScale; }
+   Glib::RefPtr<Gtk::Adjustment>& TrkHScroll() { return trkHScroll; }
+   Glib::RefPtr<Gtk::Adjustment>& TrkVScroll() { return trkVScroll; }
 
        Gtk::HPaned& TrkHPaned() { return trkHPaned; }
        Gtk::VPaned& TrkVPaned() { return trkVPaned; }
@@ -175,9 +175,9 @@ class TrackLayout: public TrackParent, //public WidgetOwner,
       Timeline::Monitor& trkMon;
       Timeline::TLState* trkStt;
 
-        Gtk::Adjustment  trkScale;
-        Gtk::Adjustment  trkHScroll;
-        Gtk::Adjustment  trkVScroll;
+        Glib::RefPtr<Gtk::Adjustment>  trkScale;
+        Glib::RefPtr<Gtk::Adjustment>  trkHScroll;
+        Glib::RefPtr<Gtk::Adjustment>  trkVScroll;
 
               AppHPaned  trkHPaned;
               AppVPaned  trkVPaned;

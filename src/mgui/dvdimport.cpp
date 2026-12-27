@@ -69,7 +69,7 @@ static VobFields& VF()
 ImportData::ImportData(): srcChooser(Gtk::FILE_CHOOSER_ACTION_OPEN), 
     curPage(ipNONE_PAGE), isBreak(false), addToProject(false),
     // value, lower, upper, step_increment = 1, page_increment = 10, page_size = 0
-    previewAdj(0., 0., 0.)
+    previewAdj(Gtk::Adjustment::create(0., 0., 0.))
 {
     RGBOpen(thumbPlyr);
     RGBOpen(previewPlyr);
@@ -319,8 +319,8 @@ static RefPtr<Gdk::Pixbuf> CreatePreviewPix(AspectFormat af)
 void InitPreview(ImportData& id, AspectFormat af)
 {
     id.previewImg.set(CreatePreviewPix(af));
-    id.previewAdj.set_upper(0);
-    id.previewAdj.set_value(0);
+    id.previewAdj->set_upper(0);
+    id.previewAdj->set_value(0);
 
     id.previewPlyr.Close(); //CloseFBuf();
     id.previewIdler.Disconnect();
@@ -331,7 +331,7 @@ static bool UpdatePreview(ImportData& id)
     ImportData::VobViewer& plyr = id.previewPlyr;
     if( plyr.IsOpened() )
     {
-        double tm = FrameTime(plyr, (int)id.previewAdj.get_value());
+        double tm = FrameTime(plyr, (int)id.previewAdj->get_value());
         RefPtr<Gdk::Pixbuf> pix = id.previewImg.get_pixbuf();
 
         Project::VideoPE(plyr, tm).Fill(pix); //MakeMpegPlayerPE(plyr, tm).Fill(pix);
@@ -356,7 +356,7 @@ static void OnVobActivate(const Gtk::TreePath& pth, ImportData& id)
     if( OpenVob(id.previewPlyr, vob, id.reader->dvd, err_str) )
     {
         int upper = FramesLength(plyr);// plyr.MInfo().FramesCount();
-        id.previewAdj.set_upper(upper);
+        id.previewAdj->set_upper(upper);
     
         OnPreviewValueChanged(id);
     }
@@ -650,7 +650,7 @@ void ConstructImporter(ImportData& id)
 
                     Gtk::HScale& scl = PackStart(vbox, NewManaged<Gtk::HScale>(id.previewAdj));
                     SetScaleSecondary(scl);
-                    id.previewAdj.signal_value_changed().connect(
+                    id.previewAdj->signal_value_changed().connect(
                         bb::bind(&OnPreviewValueChanged, ref_id));
                 }
 

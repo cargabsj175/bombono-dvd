@@ -171,14 +171,14 @@ static bool OnQueryTooltip(TrackLayout* tl, int x, int y, RefPtr<Gtk::Tooltip>& 
 TrackLayout::TrackLayout(Timeline::Monitor& mon):
     trkMon(mon),
     trkStt(&Timeline::NormalTL::Instance()),
-    trkScale(SCALE_MIN, SCALE_MIN, SCALE_MAX, SCALE_STEP, SCALE_MAX/10.0, 0.),
-    trkHScroll(0., 0., 1., 50., 5., 1.),
-    trkVScroll(0., 0., 1., 5., 5., 1.)
+    trkScale(Gtk::Adjustment::create(SCALE_MIN, SCALE_MIN, SCALE_MAX, SCALE_STEP, SCALE_MAX/10.0, 0.)),
+    trkHScroll(Gtk::Adjustment::create(0., 0., 1., 50., 5., 1.)),
+    trkVScroll(Gtk::Adjustment::create(0., 0., 1., 5., 5., 1.))
 {
     AddStandardEvents(*this);
-    trkScale.signal_value_changed().connect( sigc::mem_fun(*this, &TrackLayout::OnFrameScale) );
-    trkHScroll.signal_value_changed().connect( sigc::mem_fun(*this, &TrackLayout::OnHScrollChange) );
-    trkVScroll.signal_value_changed().connect( sigc::mem_fun(*this, &TrackLayout::OnVScrollChange) );
+    trkScale->signal_value_changed().connect( sigc::mem_fun(*this, &TrackLayout::OnFrameScale) );
+    trkHScroll->signal_value_changed().connect( sigc::mem_fun(*this, &TrackLayout::OnHScrollChange) );
+    trkVScroll->signal_value_changed().connect( sigc::mem_fun(*this, &TrackLayout::OnVScrollChange) );
 
     // события фокуса
     property_can_focus() = true;
@@ -197,32 +197,32 @@ double TrackLayout::FrameScale()
 {
     // распределяем диапазон длины кадра [0.03, 30.0] экспоненциальной
     // функцией, потому что так естественней (почему-то) смотрится
-    double res = trkScale.get_value();
+    double res = trkScale->get_value();
     res = pow(2.0, res)/32.0;
 
     ASSERT( res > FRAME_MIN_LEN && res < FRAME_MAX_LEN );
     return res; 
 }
 
-static void SetAdjValue(Gtk::Adjustment& adj, double val)
+static void SetAdjValue(const Glib::RefPtr<Gtk::Adjustment>& adj, double val)
 {
-    double lower   = adj.get_lower();
-    double upper   = adj.get_upper();
-    double p_size  = adj.get_page_size();
+    double lower   = adj->get_lower();
+    double upper   = adj->get_upper();
+    double p_size  = adj->get_page_size();
     double max_val = std::max(lower, upper-p_size);
 
     val = std::max(lower,   val);
     val = std::min(max_val, val);
-    adj.set_value(val);
+    adj->set_value(val);
 }
 
-static void SetAdjBounds(Gtk::Adjustment& adj, int size, int page_size)
+static void SetAdjBounds(const Glib::RefPtr<Gtk::Adjustment>& adj, int size, int page_size)
 {
-    adj.set_upper(size);
-    adj.set_page_size(page_size);
-    adj.set_page_increment(0.3*page_size);
+    adj->set_upper(size);
+    adj->set_page_size(page_size);
+    adj->set_page_increment(0.3*page_size);
 
-    SetAdjValue(adj, adj.get_value());
+    SetAdjValue(adj, adj->get_value());
 }
 
 double TrackLayout::FrameFPS()
@@ -337,9 +337,9 @@ bool TrackLayout::on_scroll_event(GdkEventScroll* event)
     default:
         break;
     }
-    double val = trkHScroll.get_value() + step * trkHScroll.get_step_increment();
+    double val = trkHScroll->get_value() + step * trkHScroll->get_step_increment();
     SetAdjValue(trkHScroll, val);
-    trkHScroll.changed();
+    trkHScroll->changed();
     return false;
 }
 
@@ -387,17 +387,17 @@ static void SetupScaleLabel(Gtk::Label& lbl, const char* str_sign)
     lbl.set_use_markup(true);
 }
 
-static void MoveAdj(Gtk::Adjustment& adj, int add, bool is_page)
+static void MoveAdj(Glib::RefPtr<Gtk::Adjustment>& adj, int add, bool is_page)
 {
-    double shift = add * ( !is_page ? adj.get_step_increment() : adj.get_page_increment() );
-    double val = adj.get_value();
+    double shift = add * ( !is_page ? adj->get_step_increment() : adj->get_page_increment() );
+    double val = adj->get_value();
     if( shift>0 )
-        val = std::min(val+shift, adj.get_upper());
+        val = std::min(val+shift, adj->get_upper());
     else
-        val = std::max(val+shift, adj.get_lower());
+        val = std::max(val+shift, adj->get_lower());
 
-    adj.set_value(val);
-    adj.value_changed();
+    adj->set_value(val);
+    adj->value_changed();
 }
 
 Gtk::Button* CreateScaleButton(TrackLayout& trk_lay, bool is_plus)

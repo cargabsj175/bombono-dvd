@@ -73,7 +73,7 @@ struct ImportData
                EventSource  thumbIdler;
 
                             // для предпросмотра
-           Gtk::Adjustment  previewAdj;
+           Glib::RefPtr<Gtk::Adjustment>  previewAdj;
                 Gtk::Image  previewImg;
                             // в принципе можно одним плейером обойтись, но тогда
                             // придется вводить состояние - чем из 2 дел в idle заниматься
