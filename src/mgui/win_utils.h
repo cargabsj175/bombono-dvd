@@ -241,8 +241,7 @@ inline void GrabFocus(Gtk::Widget& wdt)
 
 // сделать кнопку "умолчальной" (граница будет более жирной)
 void SetDefaultButton(Gtk::Button& btn);
-// создание подсказок - из 
-Gtk::Tooltips& TooltipFactory();
+// создание подсказок
 void SetTip(Gtk::Widget& wdg, const char* tooltip);
 
 Gtk::Button* CreateButtonWithIcon(const char* label, const Gtk::BuiltinStockID& stock_id,

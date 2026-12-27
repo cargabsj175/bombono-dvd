@@ -235,10 +235,10 @@ Toolbar::Toolbar(): selTool(MakeSelectionToolImage()), txtTool(MakeTextToolLabel
     // * инструменты
     Gtk::RadioToolButton::Group group;
     // Selection Tool
-    selTool.set_tooltip(TooltipFactory(), boost::format("%1% (S)") % _("Selection Tool") % bf::stop);
+    selTool.set_tooltip_text((boost::format("%1% (S)") % _("Selection Tool")).str());
     Gtk::set_group(selTool, group);
     // Text Tool
-    txtTool.set_tooltip(TooltipFactory(), boost::format("%1% (T)") % _("Text Tool") % bf::stop);
+    txtTool.set_tooltip_text((boost::format("%1% (T)") % _("Text Tool")).str());
     Gtk::set_group(txtTool, group);
 
     // * выбор рамки
@@ -263,7 +263,7 @@ Toolbar::Toolbar(): selTool(MakeSelectionToolImage()), txtTool(MakeTextToolLabel
         // по фокусу определяем источник изменений!
         //combo.set_focus_on_click(false);
         // :TODO: надо поставить подсказку, особенности см. в заданиях про GtkTooltips->GtkToolTip
-        //TooltipFactory().set_tip(*combo.get_child(), "Frame Type");
+        //combo.set_tooltip_text("Frame Type");
         Str::List lst;
         Project::GetThemeList(lst);
         boost_foreach( fe::index_value<std::string&> iv, lst | fe::enumerated() )
@@ -592,7 +592,7 @@ static void SetupToggleBtn(Gtk::ToggleButton& btn, Gtk::Toolbar& tbar,
     // определения, откуда пошло действие (с кнопки или с редактора)
 
     //tbar.append(btn);
-    //btn.set_tooltip(TooltipFactory(), tooltip);
+    //btn.set_tooltip_text(tooltip);
     ASSERT( btn.get_focus_on_click() ); // должен быть по умолчанию
     AppendToToolbar(tbar, btn);
     btn.set_relief(Gtk::RELIEF_NONE);
@@ -650,7 +650,6 @@ Gtk::Toolbar& PackToolbar(MEditorArea& editor, Gtk::VBox& lct_box)
     Editor::Toolbar& edt_tbar = editor.Toolbar();
     Gtk::Toolbar& tbar = NewManaged<Gtk::Toolbar>();
     tbar.set_toolbar_style(Gtk::TOOLBAR_ICONS);
-    tbar.set_tooltips(true);
     lct_box.pack_start(tbar, Gtk::PACK_SHRINK);
 
     // * 2 инструмента
@@ -667,7 +666,7 @@ Gtk::Toolbar& PackToolbar(MEditorArea& editor, Gtk::VBox& lct_box)
 
         // * кнопка
         Gtk::ToolButton& add_btn = NewManaged<Gtk::ToolButton>(Gtk::StockID(Gtk::Stock::ADD));
-        add_btn.set_tooltip(TooltipFactory(), _("Add Item"));
+        add_btn.set_tooltip_text(_("Add Item"));
         tbar.append(add_btn);
         add_btn.signal_clicked().connect(&AddObjectClicked);
     }

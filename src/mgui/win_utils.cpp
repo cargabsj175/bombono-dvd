@@ -170,16 +170,6 @@ void SetDefaultButton(Gtk::Button& btn)
     btn.grab_default();
 }
 
-Gtk::Tooltips& TooltipFactory()
-{
-    // :LEAK: возможно утечка (valgrind) - не такой виджет, как все?
-    // проверить "большим кол-вом"
-    static Gtk::Tooltips* tips = 0;
-    if( !tips )
-        tips = Gtk::manage(new Gtk::Tooltips);
-    return *tips;
-}
-
 Gtk::Frame& NewManagedFrame(Gtk::ShadowType st, const std::string& label)
 {
     Gtk::Frame& fram = NewManaged<Gtk::Frame>();
@@ -252,7 +242,7 @@ Gtk::ResponseType MessageBox(const std::string& msg_str, Gtk::MessageType typ,
 void SetTip(Gtk::Widget& wdg, const char* tooltip)
 {
     if( tooltip && *tooltip )
-        TooltipFactory().set_tip(wdg, tooltip);
+        wdg.set_tooltip_text(tooltip);
 }
 
 Gtk::Button* CreateButtonWithIcon(const char* label, const Gtk::BuiltinStockID& stock_id,
