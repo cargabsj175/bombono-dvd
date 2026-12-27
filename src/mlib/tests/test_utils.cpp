@@ -149,7 +149,12 @@ BOOST_AUTO_TEST_CASE( TestFilesystem )
         //LOG_INF << "Making abs path: " << pth.string() << " => " << apth.string() << io::endl;
 
         BOOST_CHECK( Project::MakeAbsolutePath(pth, MakeRootComplete("/")).is_absolute() );
+#if BOOST_VERSION >= 106000
+        // Boost.Filesystem >= 1.60 resolves a relative base against current_path()
+        BOOST_CHECK( Project::MakeAbsolutePath(pth, "./").is_absolute() );
+#else
         BOOST_CHECK( !Project::MakeAbsolutePath(pth, "./").is_absolute() );
+#endif
     }
 
     // MakeRelativeToDir

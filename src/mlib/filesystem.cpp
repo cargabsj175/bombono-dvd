@@ -167,8 +167,15 @@ fs::path MakeAbsolutePath(const fs::path& pth, const fs::path& cur_dir)
 // оба аргумента должны быть абсолютными путями
 bool MakeRelativeToDir(fs::path& pth, fs::path dir)
 {
+#if BOOST_VERSION >= 106000
+    // canonical() requires existing paths since Boost 1.60; weakly_canonical()
+    // keeps the old behaviour for non-existent paths
+    pth = weakly_canonical(pth);
+    dir = weakly_canonical(dir);
+#else
     pth = canonical(pth);
     dir = canonical(dir);
+#endif
     ASSERT( pth.is_absolute() );
     ASSERT( dir.is_absolute() );
 

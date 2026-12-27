@@ -34,7 +34,7 @@ void PrintSelectionData(const Gtk::SelectionData& selection_data, const std::str
 {
     io::cout << "\nFrom " << location_str << ":" << io::endl;
     io::cout << "Target: " << selection_data.get_target() << io::endl;
-    io::cout << "Selection: " << gdk_atom_name(selection_data.get_selection()) << io::endl;
+    io::cout << "Selection: " << selection_data.get_selection() << io::endl;
 }
 
 void SetData(Gtk::SelectionData& selection_data, void* dat, int dat_sz)

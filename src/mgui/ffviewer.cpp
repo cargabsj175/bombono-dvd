@@ -285,7 +285,7 @@ double FramesLength(FFViewer& ffv)
 
 // FFViewer
 
-FFData::FFData(): iCtx(0), videoIdx(-1) {}
+FFData::FFData(): iCtx(0), videoCtx(0), videoIdx(-1) {}
 
 bool FFData::IsOpened()
 {
@@ -312,6 +312,7 @@ void CloseInfo(FFData& ffi)
         av_close_input_file(ffi.iCtx);
 #endif
         avcodec_free_context(&ffi.videoCtx);
+        ffi.videoCtx = 0;
         ffi.iCtx = 0;
     }
 }

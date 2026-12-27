@@ -173,6 +173,11 @@ static std::string TestGetEncoding(const char* fname)
 
 BOOST_AUTO_TEST_CASE( TestEnca )
 {
+    if( std::system("command -v enca >/dev/null 2>&1") != 0 )
+    {
+        BOOST_TEST_MESSAGE( "enca is not installed; skipping TestEnca" );
+        return;
+    }
     BOOST_CHECK_EQUAL( TestGetEncoding("enca/cp1251.srt"), "CP1251" );
     BOOST_CHECK_EQUAL( TestGetEncoding("enca/koi8r.srt"),  "KOI8-R" );
     BOOST_CHECK_EQUAL( TestGetEncoding("enca/utf8.srt"),   "UTF-8" );

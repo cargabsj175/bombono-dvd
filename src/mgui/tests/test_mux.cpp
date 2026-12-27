@@ -100,10 +100,11 @@ struct TIData
     }
 };
 
+// Disabled upstream; uses GTK2 icon APIs (render_icon/IconSet) removed in GTK3.
+#if 0
 // проверка темы иконок
 BOOST_AUTO_TEST_CASE( TestThemeIcon )
 {
-    return;
     InitGtkmm();
 
     TIData dat;
@@ -116,7 +117,6 @@ BOOST_AUTO_TEST_CASE( TestThemeIcon )
 
 BOOST_AUTO_TEST_CASE( PrintStockThemeIconNames )
 {
-    return;
     InitGtkmm();
 
     TIData dat;
@@ -130,6 +130,7 @@ BOOST_AUTO_TEST_CASE( PrintStockThemeIconNames )
         dat.img_wdg.render_icon(stock_id, Gtk::ICON_SIZE_BUTTON);
     }
 }
+#endif
 
 static void OnBtnClicked()
 {

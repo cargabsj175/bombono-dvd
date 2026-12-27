@@ -183,7 +183,7 @@ DnDWindow::DnDWindow()
     //Targets:
     Gtk::TargetEntry mi_ent(DND_MI_NAME, Gtk::TARGET_SAME_APP);
 
-    std::list<Gtk::TargetEntry> listTargets;
+    std::vector<Gtk::TargetEntry> listTargets;
 
     //listTargets.push_back( Gtk::TargetEntry("text/plain") );
     listTargets.push_back(mi_ent);
@@ -205,7 +205,7 @@ DnDWindow::DnDWindow()
     //Drop site:
 
     //Make m_Label_Drop a DnD drop destination:
-    std::list<Gtk::TargetEntry> listTargets2;
+    std::vector<Gtk::TargetEntry> listTargets2;
     listTargets2.push_back( mi_ent );
     listTargets2.push_back( Gtk::TargetEntry("text/plain") );
     listTargets2.push_back( Gtk::TargetEntry(Project::MediaItemDnDTVType(), Gtk::TARGET_SAME_APP) );
@@ -284,7 +284,7 @@ static void PrintSelectionData(const Gtk::SelectionData& selection_data, const s
 {
     io::cout << "\nFrom " << location_str << ":" << io::endl;
     io::cout << "Target: " << selection_data.get_target() << io::endl;
-    io::cout << "Selection: " << gdk_atom_name(selection_data.get_selection()) << io::endl;
+    io::cout << "Selection: " << selection_data.get_selection() << io::endl;
 }
 
 static void SetData(Gtk::SelectionData& selection_data, void* dat, int dat_sz)
@@ -406,7 +406,8 @@ ExampleWindow::ExampleWindow()
 
     m_Notebook.set_name("WinTabs");
     m_Notebook.set_scrollable(true);
-    m_Notebook.property_homogeneous()  = true;
+    // GTK3 removed GtkNotebook:homogeneous
+    //m_Notebook.property_homogeneous()  = true;
 
     //m_Notebook.property_enable_popup() = true;
 

@@ -117,7 +117,7 @@ BOOST_AUTO_TEST_CASE( TestRadioToolButton )
 {
     InitGtkmm();
 
-    // неработающий вариант
+    // In gtkmm3 set_group() works properly, so both buttons share one group
     {
         Gtk::RadioButtonGroup group;
 
@@ -127,9 +127,7 @@ BOOST_AUTO_TEST_CASE( TestRadioToolButton )
         Gtk::RadioToolButton btn2;
         btn2.set_group(group);
 
-        // O, заработал "коробочный вариант" - в Gtkmm исправили ошибку => избавляемся 
-        // от Gtk::set_group()
-        BOOST_CHECK( GetGtkGroup(btn1) != GetGtkGroup(btn2) );
+        BOOST_CHECK( GetGtkGroup(btn1) == GetGtkGroup(btn2) );
     }
 
     // работающий вариант

@@ -21,6 +21,26 @@ public:
 
     // gtkmm2 ComboBoxEntryText API kept for existing callers
     void append_text(const Glib::ustring& text) { append(text); }
+    void prepend_text(const Glib::ustring& text) { insert(0, text); }
+
+    void remove_text(const Glib::ustring& text)
+    {
+        Glib::RefPtr<Gtk::ListStore> model =
+            Glib::RefPtr<Gtk::ListStore>::cast_dynamic(get_model());
+        if( !model )
+            return;
+        Gtk::TreeModel::Children children = model->children();
+        for( Gtk::TreeModel::Children::iterator it = children.begin(); it != children.end(); ++it )
+        {
+            Glib::ustring item;
+            it->get_value(0, item);
+            if( item == text )
+            {
+                model->erase(it);
+                break;
+            }
+        }
+    }
 };
 
 } // namespace Gtk

@@ -322,11 +322,16 @@ void TextWidget::PaintRegion(const Rect& rct)
     AlignCairoVsPixbuf(pix, drw_rct);
 
     RefPtr<Gdk::Window> p_win = get_window();
+    if( !p_win )
+        return;
     Rect dst_rct = Planed::RelToDev(trans, drw_rct);
-    p_win->draw_pixbuf(get_style()->get_black_gc(), CanvasPixbuf(),
-                       drw_rct.lft, drw_rct.top, 
-                       dst_rct.lft, dst_rct.top, dst_rct.Width(), dst_rct.Height(), 
-                       Gdk::RGB_DITHER_NORMAL, 0, 0);
+    Cairo::RefPtr<Cairo::Context> cr = p_win->create_cairo_context();
+    cr->save();
+    cr->rectangle(dst_rct.lft, dst_rct.top, dst_rct.Width(), dst_rct.Height());
+    cr->clip();
+    Gdk::Cairo::set_source_pixbuf(cr, pix, dst_rct.lft - drw_rct.lft, dst_rct.top - drw_rct.top);
+    cr->paint();
+    cr->restore();
 }
 
 bool TextWidget::on_expose_event(GdkEventExpose* event)
@@ -362,12 +367,9 @@ DoTextWidget()
     Gtk::Window win;
     TextWidget t_wdg;
 
-    Gdk::Color white;
-    white.set_rgb(0x0, 0x0, 0xffff);
-
     win.set_title("TextWidget");
 
-    t_wdg.modify_bg(Gtk::STATE_NORMAL, white);
+    t_wdg.override_background_color(Gdk::RGBA("blue"));
 
     win.set_default_size(300, 300);
     win.add(t_wdg);

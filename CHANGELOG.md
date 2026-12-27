@@ -21,6 +21,9 @@
 - Fix dangling GLib list handles from `std::vector` returns in gtkmm3
 - Port from `libxml++-2.6` to `libxml++-3.0` (`add_child_element`,
   `get_first_child_text`, `set_first_child_text`)
+- Port `mgui` unit tests to gtkmm3 so `scons TEST=1` builds and runs all suites
+- Initialize `FFData::videoCtx` to avoid freeing an invalid pointer on failed open
+- Handle Boost.Filesystem >= 1.60 `canonical()` / `absolute()` semantics
 
 ## [1.2.5] - 2026-12-27
 
