@@ -22,7 +22,7 @@ BV.Targets = COMMAND_LINE_TARGETS
 # Dependency libraries & Settings
 
 # via pkg-config
-RequiredLibs = ['glibmm-2.4', 'libxml++-2.6', 'gtkmm-2.4']
+RequiredLibs = ['glibmm-2.4', 'libxml++-2.6', 'gtkmm-3.0']
 FFmpegLibs   = ['libavformat', 'libavcodec', 'libswscale', 'libavutil']
 RequiredLibs += FFmpegLibs
 
@@ -498,11 +498,11 @@ Export('mbase_tests_env')
 # mgui
 #
 # Depends on: mcomposite, mproject
-# Depends on ext: gtkmm-2.4
+# Depends on ext: gtkmm-3.0
 #
 
 def GetGtkmmDict():
-    dct = GetDict('gtkmm-2.4')
+    dct = GetDict('gtkmm-3.0')
     if not IsThreadedBuild:
         # make happy gdb (debugger) by linking with multithreaded libc (in advance),
         # cause it doesn't like singlethreaded app turns into multithreaded one
