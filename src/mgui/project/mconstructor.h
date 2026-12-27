@@ -53,9 +53,11 @@ struct ConstructorApp: public ReSingleton<ConstructorApp>
     protected:
 
         Gtk::VBox  vBox;
+        // goMenu must outlive bookTabs: destroying bookTabs emits "switch-page",
+        // whose handler queries goMenu
+        Gtk::Menu  goMenu;
     Gtk::Notebook  bookCont; // рабочая область программы
     Gtk::Notebook  bookTabs; // закладки в области меню
-        Gtk::Menu  goMenu;
 
           SizeBar  szBar;
 };
