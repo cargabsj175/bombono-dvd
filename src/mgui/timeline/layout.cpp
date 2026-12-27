@@ -53,10 +53,11 @@ void AppHPaned::on_realize()
 void AppHPaned::on_state_changed(Gtk::StateType previous_state)
 {
     MyParent::on_state_changed(previous_state);
-    if( is_realized() && is_sensitive() )
+    if( get_realized() && is_sensitive() )
     {
         Gtk::Paned* th = (Gtk::Paned*)this;
-        gdk_window_set_cursor(th->gobj()->handle, NULL);
+        if( GdkWindow* handle = gtk_paned_get_handle_window(th->gobj()) )
+            gdk_window_set_cursor(handle, NULL);
     }
 }
 
@@ -70,24 +71,17 @@ void AppVPaned::on_realize()
 void AppVPaned::on_state_changed(Gtk::StateType previous_state)
 {
     MyParent::on_state_changed(previous_state);
-    if( is_realized() && is_sensitive() )
+    if( get_realized() && is_sensitive() )
     {
         Gtk::Paned* th = (Gtk::Paned*)this;
-        gdk_window_set_cursor(th->gobj()->handle, NULL);
+        if( GdkWindow* handle = gtk_paned_get_handle_window(th->gobj()) )
+            gdk_window_set_cursor(handle, NULL);
     }
 }
 
 //
 // SquareButton, CenteredLabel
 // 
-
-void SquareButton::on_size_request(Gtk::Requisition* req)
-{
-    MyParent::on_size_request(req);
-    // так как вложенный виджет (метка) требует слишком большую высоту,
-    // уменьшим ее после всех расчетов до ширины (квадрат)
-    req->height = req->width;
-}
 
 void SquareButton::on_size_allocate(Gtk::Allocation& all)
 {
@@ -566,8 +560,9 @@ void PackTrackLayout(Gtk::Container& contr, TrackLayout& layout)
 
         // положение (после вставки!)
         Rect lct(Timeline::GetBigLabelLocation(layout));
-        Gtk::Requisition req = dvd_btn->size_request();
-        layout.move(*dvd_btn, lct.rgt-req.width, lct.btm-2);
+        Gtk::Requisition min_req, nat_req;
+        dvd_btn->get_preferred_size(min_req, nat_req);
+        layout.move(*dvd_btn, lct.rgt-min_req.width, lct.btm-2);
     }
 
     // чтоб до минимума можно уменьшать размер таймлинии

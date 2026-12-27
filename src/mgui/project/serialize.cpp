@@ -226,11 +226,11 @@ static Gtk::RadioButton& TVSelectionButton(bool &is_pal, bool val, Gtk::RadioBut
 void OnNewProject(ConstructorApp& app, bool on_startup)
 {
     bool is_pal = Prefs().isPAL;
-    Gtk::Dialog new_prj_dlg(_("New Project"), app.win, true, true);
+    Gtk::Dialog new_prj_dlg(_("New Project"), app.win, true);
     new_prj_dlg.set_name("NewProject");
     new_prj_dlg.set_resizable(false);
 
-    Gtk::VBox& dlg_box = *new_prj_dlg.get_vbox();
+    Gtk::Box& dlg_box = *new_prj_dlg.get_vbox();
     PackStart(dlg_box, NewManaged<Gtk::Image>(DataDirPath("cap400.png")));
     Gtk::VBox& vbox = Add(PackStart(dlg_box, NewPaddingAlg(10, 40, 20, 20)), NewManaged<Gtk::VBox>());
     

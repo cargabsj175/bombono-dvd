@@ -48,7 +48,7 @@ RGBA::Pixel ColorToPixel(const CR::Color& clr)
                        RGBA::Pixel::ToQuant(clr.b), RGBA::Pixel::ToQuant(clr.a));
 }
 
-void AddUriListTarget(std::list<Gtk::TargetEntry>& targets)
+void AddUriListTarget(std::vector<Gtk::TargetEntry>& targets)
 {
     targets.push_back(Gtk::TargetEntry(UriListDnDType()));
 }
@@ -80,7 +80,7 @@ Kit::Kit(): standAlone(true)
     LoadMenu(0);
 
     // * DnD, от браузеров
-    std::list<Gtk::TargetEntry> targets;
+    std::vector<Gtk::TargetEntry> targets;
     targets.push_back(Project::MediaItemDnDTVTargetEntry());
     AddUriListTarget(targets);
     drag_dest_set(targets);

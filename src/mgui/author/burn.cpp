@@ -36,7 +36,7 @@
 
 void devices_clear_devicedata()
 {
-    Author::GetBD().DVDDevices().clear_items();
+    Author::GetBD().DVDDevices().remove_all();
 }
 
 void devices_add_device(const gchar *device_name, const gchar * /*device_id*/,
@@ -53,7 +53,7 @@ void devices_add_device(const gchar *device_name, const gchar * /*device_id*/,
         using namespace Author;
         BurnData& bd = GetBD();
         bd.brnArr.push_back(Burner(std::string(device_name), std::string(device_node)));
-        bd.DVDDevices().append_text(device_name);
+        bd.DVDDevices().append(device_name);
     }
 }
 

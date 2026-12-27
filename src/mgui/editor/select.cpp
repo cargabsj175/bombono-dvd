@@ -701,7 +701,7 @@ BackgroundDialog::BackgroundDialog():
     
     Gtk::ComboBoxText& st_cmb = styleCombo;
     for( int i=0; i<(int)ARR_SIZE(SpanTypes); i++ )
-        st_cmb.append_text(gettext(SpanTypes[i]));
+        st_cmb.append(gettext(SpanTypes[i]));
     AppendWithLabel(vbox, st_cmb, SMCLN_("_Style"));
     
     AppendWithLabel(vbox, clrBtn, SMCLN_("_Color"));
@@ -1033,8 +1033,8 @@ static void SetCursorForEdt(SelActionType typ, Gtk::Widget& wdg)
             LR_ANGLE,
             LL_ANGLE,  
         };
-        Gdk::Cursor curs(curs_tbl[typ-sctMOVE]);
-        SetCursorForWdg(wdg, &curs);
+        Glib::RefPtr<Gdk::Cursor> curs = Gdk::Cursor::create(curs_tbl[typ-sctMOVE]);
+        SetCursorForWdg(wdg, curs);
     }
 }
 
@@ -1221,7 +1221,7 @@ void NormalSelect::OnKeyPressEvent(MEditorArea& edt_area, GdkEventKey* event)
     {
         switch( event->keyval )
         {
-        case GDK_Delete:  case GDK_KP_Delete:
+        case GDK_KEY_Delete:  case GDK_KEY_KP_Delete:
             DeleteSelObjects();
             break;
         default:

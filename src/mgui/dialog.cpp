@@ -38,7 +38,7 @@ DialogVBox& AddHIGedVBox(Gtk::Dialog& dlg)
 {
     // :KLUDGE: почему-то set_border_width() на dlg.get_vbox() не действует, поэтому использовать
     // MakeBoxHIGed() нельзя
-    Gtk::VBox& box = *dlg.get_vbox();
+    Gtk::Box& box = *dlg.get_vbox();
 
     //return Add(PackStart(box, NewPaddingAlg(10, 10, 10, 10), Gtk::PACK_EXPAND_WIDGET), NewManaged<Gtk::VBox>(false, 10));
     DialogVBox& vbox = PackDialogVBox(box);

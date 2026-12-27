@@ -73,26 +73,26 @@ bool OpenMediaFile(std::string& fname, Gtk::Window& par_win)
     AddCancelOKButtons(dialog);
 
     // картинки "png", "jpg", "jpeg", "bmp"
-    Gtk::FileFilter filter_img;
-    filter_img.set_name("Still image files");
-    filter_img.add_pattern("*.png");
-    filter_img.add_pattern("*.jpg");
-    filter_img.add_pattern("*.jpeg");
-    filter_img.add_pattern("*.bmp");
+    Glib::RefPtr<Gtk::FileFilter> filter_img = Gtk::FileFilter::create();
+    filter_img->set_name("Still image files");
+    filter_img->add_pattern("*.png");
+    filter_img->add_pattern("*.jpg");
+    filter_img->add_pattern("*.jpeg");
+    filter_img->add_pattern("*.bmp");
     dialog.add_filter(filter_img);
 
     // видео
-    Gtk::FileFilter filter_mpeg;
-    filter_mpeg.set_name("MPEG1/2 files");
-    filter_mpeg.add_pattern("*.m2v");
-    filter_mpeg.add_pattern("*.mpeg");
-    filter_mpeg.add_pattern("*.mpg");
-    filter_mpeg.add_pattern("*.dva");
+    Glib::RefPtr<Gtk::FileFilter> filter_mpeg = Gtk::FileFilter::create();
+    filter_mpeg->set_name("MPEG1/2 files");
+    filter_mpeg->add_pattern("*.m2v");
+    filter_mpeg->add_pattern("*.mpeg");
+    filter_mpeg->add_pattern("*.mpg");
+    filter_mpeg->add_pattern("*.dva");
     dialog.add_filter(filter_mpeg);
 
-    Gtk::FileFilter filter_any;
-    filter_any.set_name("Any files");
-    filter_any.add_pattern("*");
+    Glib::RefPtr<Gtk::FileFilter> filter_any = Gtk::FileFilter::create();
+    filter_any->set_name("Any files");
+    filter_any->add_pattern("*");
     dialog.add_filter(filter_any);
 
     // :TODO: - нервирует, но не опасно

@@ -100,8 +100,8 @@ void ChangeToTextTool(MEditorArea& edt_area)
     ToolState::ChangeTool(edt_area, TextTool::Instance());
     edt_area.Toolbar().txtTool.set_active();
 
-    Gdk::Cursor curs(Gdk::XTERM);
-    SetCursorForWdg(edt_area, &curs);
+    Glib::RefPtr<Gdk::Cursor> curs = Gdk::Cursor::create(Gdk::XTERM);
+    SetCursorForWdg(edt_area, curs);
     LogToolChange("Text Tool (T)");
 }
 

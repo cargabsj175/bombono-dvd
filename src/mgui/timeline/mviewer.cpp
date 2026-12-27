@@ -34,7 +34,7 @@
 #include <mlib/filesystem.h>
 #include <mlib/sigc.h>
 
-#include <gtk/gtkhpaned.h> // GTK_IS_HPANED()
+#include <gtk/gtkpaned.h> // GTK_IS_PANED()
 
 //////////////////////////////////////////////////////////////////
 // Временное подключение просмотра VOB из DVD-VIDEO в MViewer
@@ -142,7 +142,7 @@ void ForAllWidgets(GtkWidget* wdg, const GtkWidgetFunctor& fnr)
 
 static void HideBookMarks(GtkWidget* wdt)
 {
-    if( GTK_IS_HPANED(wdt) )
+    if( GTK_IS_PANED(wdt) )
     {
         GtkPaned* paned = GTK_PANED(wdt);
         //gtk_paned_set_position(paned, 0);
@@ -254,24 +254,24 @@ static void AddAllFormatsFilter(Gtk::FileFilter& ff)
 
 static void SetFilter(Gtk::FileChooserWidget& fcw, FCWFilterType typ)
 {
-    Gtk::FileFilter ff;
-    //ff.set_name(combo.get_active_text());
+    Glib::RefPtr<Gtk::FileFilter> ff = Gtk::FileFilter::create();
+    //ff->set_name(combo.get_active_text());
     switch( typ )
     {
     case fftALL_FORMATS:
-        AddAllFormatsFilter(ff);
+        AddAllFormatsFilter(*ff);
         break;
     case fftVIDEO:
-        AddVideoFilter(ff);
+        AddVideoFilter(*ff);
         break;
     case fftDVD_SOUND:
-        FillSoundFilter(ff);
+        FillSoundFilter(*ff);
         break;
     case fftIMAGES:
-        AddImagesFilter(ff);
+        AddImagesFilter(*ff);
         break;
     case fftALL:
-        ff.add_pattern("*");
+        ff->add_pattern("*");
         break;
     default:
         ASSERT(0);
@@ -332,15 +332,15 @@ ActionFunctor PackFileChooserWidget(Gtk::Container& contr, OpenFileFnr fnr, bool
     else
     {
         Gtk::ComboBoxText& combo = *Gtk::manage(new Gtk::ComboBoxText);
-        combo.append_text(_("All formats"));
+        combo.append(_("All formats"));
 #ifdef FFMPEG_IMPORT_POLICY
-        combo.append_text(_("Video files"));
+        combo.append(_("Video files"));
 #else
-        combo.append_text(_("MPEG files") + std::string(" (*.mpeg, *.mpg, *.vob)"));
+        combo.append(_("MPEG files") + std::string(" (*.mpeg, *.mpg, *.vob)"));
 #endif
-        combo.append_text(AudioForDVDTitle());
-        combo.append_text(StillImagesTitle());
-        combo.append_text(_("All files (*.*)"));
+        combo.append(AudioForDVDTitle());
+        combo.append(StillImagesTitle());
+        combo.append(_("All files (*.*)"));
 
         // значение по умолчанию
         combo.set_active(fftALL_FORMATS);

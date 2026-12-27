@@ -227,11 +227,11 @@ bool ObjectBrowser::on_key_press_event(GdkEventKey* event)
     // :TODO: "key_binding" - см. meditor_text.cpp
     switch( event->keyval )
     {
-    case GDK_Delete:  case GDK_KP_Delete:
+    case GDK_KEY_Delete:  case GDK_KEY_KP_Delete:
         if( CanShiftOnly(event->state) )
             DeleteMedia();
         break;
-    case GDK_E: case GDK_e:
+    case GDK_KEY_E: case GDK_KEY_e:
         if( IsControlKey(event->state) ) // :DOC: Ctrl+E = установка начального (Entrance) медиа
             if( MediaItem mi = GetCurMedia(*this) )
             {

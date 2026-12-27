@@ -231,7 +231,7 @@ inline double GetDPI(Gtk::Widget& wdg)
     return gdk_screen_get_resolution(wdg.get_screen()->gobj());
 }
 
-void SetCursorForWdg(Gtk::Widget& wdg, Gdk::Cursor* curs = 0);
+void SetCursorForWdg(Gtk::Widget& wdg, const Glib::RefPtr<Gdk::Cursor>& curs = Glib::RefPtr<Gdk::Cursor>());
 
 inline void GrabFocus(Gtk::Widget& wdt)
 {

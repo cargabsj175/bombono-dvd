@@ -80,7 +80,7 @@ static bool RunMuxing(const std::string& dest_path, const std::string& args)
     Gtk::ProgressBar& prg_bar = NewManaged<Gtk::ProgressBar>();
 
     {
-        Gtk::VBox& box = *dlg.get_vbox();
+        Gtk::Box& box = *dlg.get_vbox();
         PackStart(box, prg_bar);
 
         Gtk::Expander& expdr = PackStart(box, NewManaged<Gtk::Expander>(_("Show/_hide Details"), true));
@@ -145,7 +145,7 @@ fs::path GetFilename(Gtk::FileChooser& fc)
 {
     // fs::path v3 не понимает ustring
     // однако в gtkmm >= будет возвращать std::string, и это не понадобится
-    return fs::path(fc.get_filename().raw());
+    return fs::path(fc.get_filename());
 }
 
 std::string GetFilename(SaveChooser& sc)
@@ -186,17 +186,17 @@ bool MuxStreams(std::string& dest_fname, const std::string& src_fname)
 
         AppendWithLabel(vbox, v_btn, SMCLN_("Video"));
         {
-            Gtk::FileFilter f;
-            f.set_name(_("MPEG2 elementary video (m2v)"));
-            f.add_pattern("*.m2v");
+            Glib::RefPtr<Gtk::FileFilter> f = Gtk::FileFilter::create();
+            f->set_name(_("MPEG2 elementary video (m2v)"));
+            f->add_pattern("*.m2v");
             v_btn.add_filter(f);
         }
 
         AppendWithLabel(vbox, a_btn, SMCLN_("Audio"));
         {
-            Gtk::FileFilter f;
-            f.set_name(_("Audio for DVD") + std::string(" (mp2/mpa, ac3, dts or 16bit lpcm)"));
-            FillSoundFilter(f);
+            Glib::RefPtr<Gtk::FileFilter> f = Gtk::FileFilter::create();
+            f->set_name(_("Audio for DVD") + std::string(" (mp2/mpa, ac3, dts or 16bit lpcm)"));
+            FillSoundFilter(*f);
             a_btn.add_filter(f);
         }
 

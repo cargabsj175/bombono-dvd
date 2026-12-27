@@ -597,16 +597,16 @@ void FillHotKeyMap(HK<TextRenderer>::Map& map, GdkKeymap* keymap)
 
     // Copy Clipboard
     Functor copy_cb_fnr = bb::bind(&CopyClipboard, _1, false);
-    AppendHK(map, GDK_c,      GDK_CONTROL_MASK, copy_cb_fnr, keymap);
-    AppendHK(map, GDK_Insert, GDK_CONTROL_MASK, copy_cb_fnr, keymap);
+    AppendHK(map, GDK_KEY_c,      GDK_CONTROL_MASK, copy_cb_fnr, keymap);
+    AppendHK(map, GDK_KEY_Insert, GDK_CONTROL_MASK, copy_cb_fnr, keymap);
     // Cut Clipboard
     Functor cut_cb_fnr = bb::bind(&CopyClipboard, _1, true);
-    AppendHK(map, GDK_x,      GDK_CONTROL_MASK, cut_cb_fnr, keymap);
-    AppendHK(map, GDK_Delete, GDK_SHIFT_MASK,   cut_cb_fnr, keymap);
+    AppendHK(map, GDK_KEY_x,      GDK_CONTROL_MASK, cut_cb_fnr, keymap);
+    AppendHK(map, GDK_KEY_Delete, GDK_SHIFT_MASK,   cut_cb_fnr, keymap);
     // Paste Clipboard
     Functor paste_cb_fnr = bb::bind(&PasteClipboard, _1);
-    AppendHK(map, GDK_v,      GDK_CONTROL_MASK, paste_cb_fnr, keymap);
-    AppendHK(map, GDK_Insert, GDK_SHIFT_MASK,   paste_cb_fnr, keymap);
+    AppendHK(map, GDK_KEY_v,      GDK_CONTROL_MASK, paste_cb_fnr, keymap);
+    AppendHK(map, GDK_KEY_Insert, GDK_SHIFT_MASK,   paste_cb_fnr, keymap);
 }
 
 void TextRenderer::OnKeyPressEvent(GdkEventKey* event)
@@ -619,30 +619,30 @@ void TextRenderer::OnKeyPressEvent(GdkEventKey* event)
     {
         switch( event->keyval )
         {
-        case GDK_Left:  case GDK_KP_Left:
+        case GDK_KEY_Left:  case GDK_KEY_KP_Left:
             if( curPos>0 )
                 MoveCursor(curPos - 1);
             break;
-        case GDK_Right: case GDK_KP_Right:
+        case GDK_KEY_Right: case GDK_KEY_KP_Right:
             {
                 int len = utf8::trans(GetText()).length();
                 if( curPos<len )
                     MoveCursor(curPos + 1);
             }
             break;
-        case GDK_Up:    case GDK_KP_Up:
+        case GDK_KEY_Up:    case GDK_KEY_KP_Up:
             MoveCursorToLine(true);
             break;
-        case GDK_Down:  case GDK_KP_Down:
+        case GDK_KEY_Down:  case GDK_KEY_KP_Down:
             MoveCursorToLine(false);
             break;
-        case GDK_Home:  case GDK_KP_Home:
+        case GDK_KEY_Home:  case GDK_KEY_KP_Home:
             MoveCursor(0);
             break;
-        case GDK_End:  case GDK_KP_End:
+        case GDK_KEY_End:  case GDK_KEY_KP_End:
             MoveCursor( utf8::trans(GetText()).length() );
             break;
-        case GDK_Delete:  case GDK_KP_Delete:
+        case GDK_KEY_Delete:  case GDK_KEY_KP_Delete:
             {
                 std::string old_str = GetText();
                 utf8::trans tr(old_str.c_str());
@@ -657,7 +657,7 @@ void TextRenderer::OnKeyPressEvent(GdkEventKey* event)
                 }
             }
             break;
-        case GDK_BackSpace:
+        case GDK_KEY_BackSpace:
             {
                 std::string old_str = GetText();
                 if( curPos > 0 )
@@ -683,9 +683,9 @@ void TextRenderer::OnKeyPressEvent(GdkEventKey* event)
                 }
                 else
                 {
-                    if( event->keyval == GDK_Return )
+                    if( event->keyval == GDK_KEY_Return )
                         u_c = '\n';
-                    else if( event->keyval == GDK_Tab )
+                    else if( event->keyval == GDK_KEY_Tab )
                         u_c = '\t';
                 }
 

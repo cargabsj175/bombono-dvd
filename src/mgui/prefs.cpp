@@ -175,7 +175,7 @@ void SavePrefs()
 
 void ShowPrefs(Gtk::Window* win)
 {
-    Gtk::Dialog dlg(_("Bombono DVD Preferences"), false, true);
+    Gtk::Dialog dlg(_("Bombono DVD Preferences"), false);
     AdjustDialog(dlg, 450, 200, win, false);
 
     // :TODO: стоит ставить двоеточия и здесь (автоматом добавлять в
@@ -190,16 +190,16 @@ void ShowPrefs(Gtk::Window* win)
     {
         DialogVBox& vbox = AddHIGedVBox(dlg);
 
-        tv_cmb.append_text("PAL/SECAM");
-        tv_cmb.append_text("NTSC");
+        tv_cmb.append("PAL/SECAM");
+        tv_cmb.append("NTSC");
         tv_cmb.set_active(Prefs().isPAL ? 0 : 1);
         AppendWithLabel(vbox, tv_cmb, _("_Default project type"));
 
         TryDefaultAuthorPath(a_btn);
         AppendWithLabel(vbox, a_btn, _("Default _folder for authoring"));
 
-        pl_cmb.append_text("Totem");
-        pl_cmb.append_text("Xine");
+        pl_cmb.append("Totem");
+        pl_cmb.append("Xine");
         pl_cmb.set_active(Prefs().player);
         AppendWithLabel(vbox, pl_cmb, _("_Play authoring result in"));
 

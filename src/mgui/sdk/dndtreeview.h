@@ -44,7 +44,7 @@ class DnDTreeViewBase : public Gtk::TreeView
 	DnDTreeViewBase ();
 	~DnDTreeViewBase() {}
 
-	void add_drop_targets (std::list<Gtk::TargetEntry>&);
+	void add_drop_targets (std::vector<Gtk::TargetEntry>&);
 	void add_object_drag (int column, std::string type_name);
 	
 	void on_drag_leave(const Glib::RefPtr<Gdk::DragContext>& context, guint time) {
@@ -60,7 +60,7 @@ class DnDTreeViewBase : public Gtk::TreeView
 	bool on_drag_drop(const Glib::RefPtr<Gdk::DragContext>& context, int x, int y, guint time);
 
   protected:
-	std::list<Gtk::TargetEntry> draggable;
+	std::vector<Gtk::TargetEntry> draggable;
 	Gdk::DragAction             suggested_action;
 	int                         data_column;
 };
@@ -96,7 +96,7 @@ class DnDTreeView : public DnDTreeViewBase
 		} else if (data_column >= 0) {
 			dnd_data.clear ();
 
-			Gtk::TreeSelection::ListHandle_Path selection = get_selection()->get_selected_rows ();
+			std::vector<Gtk::TreePath> selection = get_selection()->get_selected_rows ();
 			serialize_selection (get_model(), selection, selection_data.get_target());
 			//selection_data.set (8, (guchar*)&dnd_data, sizeof(&dnd_data));
             void* p_dat = &dnd_data; // copying pointer of dnd_data
@@ -151,14 +151,14 @@ class DnDTreeView : public DnDTreeViewBase
 	}
 
 	void serialize_selection (Glib::RefPtr<Gtk::TreeModel> model, 
-				  Gtk::TreeSelection::ListHandle_Path& selection,
+				  const std::vector<Gtk::TreePath>& selection,
 				  Glib::ustring type) {
 
 		dnd_data.type = type;
 		dnd_data.data.resize(selection.size());
 
 		int cnt = 0;
-		for (Gtk::TreeSelection::ListHandle_Path::iterator x = selection.begin(); x != selection.end(); ++x, ++cnt) {
+		for (std::vector<Gtk::TreePath>::const_iterator x = selection.begin(); x != selection.end(); ++x, ++cnt) {
 
 			//model->get_iter (*x)->get_value (data_column, dnd_data.data[cnt]);
 			dnd_data.data[cnt] = get_dnd_column_data (model->get_iter (*x));

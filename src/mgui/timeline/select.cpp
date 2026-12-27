@@ -99,7 +99,7 @@ static std::string GetFormatByExt(const char* ext, bool jpeg_on_break = false)
     if( strcmp("jpg", ext) == 0 )
         ext = "jpeg";
 
-    typedef Gdk::Pixbuf::SListHandle_PixbufFormat Formats;
+    typedef std::vector<Gdk::PixbufFormat> Formats;
     Formats formats = Gdk::Pixbuf::get_formats();
     for( Formats::iterator it = formats.begin(); it != formats.end(); ++it )
     {
@@ -309,8 +309,8 @@ class CursorSetterHook: public HookAction
 void CursorSetterHook::AtBigLabel()
 {
     isDef = false;
-    Gdk::Cursor curs(Gdk::HAND2);
-    SetCursorForWdg(trkLay, &curs);
+    Glib::RefPtr<Gdk::Cursor> curs = Gdk::Cursor::create(Gdk::HAND2);
+    SetCursorForWdg(trkLay, curs);
 }
 
 void CursorSetterHook::Process()
@@ -391,32 +391,32 @@ void NormalTL::OnKeyPressEvent(TrackLayout& trk, GdkEventKey* event)
     {
         switch( event->keyval )
         {
-        case GDK_Left:  case GDK_KP_Left:
+        case GDK_KEY_Left:  case GDK_KEY_KP_Left:
             if( curPos>0 )
                 SetPointer(curPos - 1, trk);
             break;
-        case GDK_Right: case GDK_KP_Right:
+        case GDK_KEY_Right: case GDK_KEY_KP_Right:
             SetPointer(curPos + 1, trk);
             break;
-        case GDK_Page_Up:    case GDK_KP_Page_Up:
+        case GDK_KEY_Page_Up:    case GDK_KEY_KP_Page_Up:
             SetPointerAtDVDMark(trk, true);
             break;
-        case GDK_Page_Down:  case GDK_KP_Page_Down:
+        case GDK_KEY_Page_Down:  case GDK_KEY_KP_Page_Down:
             SetPointerAtDVDMark(trk, false);
             break;
-        case GDK_Home:  case GDK_KP_Home:
+        case GDK_KEY_Home:  case GDK_KEY_KP_Home:
             SetPointer(0, trk);
             break;
-        case GDK_End:  case GDK_KP_End:
+        case GDK_KEY_End:  case GDK_KEY_KP_End:
             {
                 int last_pos = LastPos(trk);
                 SetPointer( std::max(0, last_pos), trk );
             }
             break;
-        case GDK_Insert:  case GDK_KP_Insert:
+        case GDK_KEY_Insert:  case GDK_KEY_KP_Insert:
             InsertDVDMark(trk);
             break;
-        case GDK_Delete:  case GDK_KP_Delete:
+        case GDK_KEY_Delete:  case GDK_KEY_KP_Delete:
             DeleteDVDMarkUnderPointer(trk);
             break;
         default:
@@ -460,7 +460,7 @@ void LeftMouseHook::Process()
 {
     if( actStt )
     {
-        SetCursorForWdg(trkLay, 0);
+        SetCursorForWdg(trkLay);
         actStt->BeginState(trkLay);
     }
 }
@@ -618,9 +618,9 @@ static bool OnFocusOutBigLabel(TrackLayout& trk) //, GdkEventFocus*)
 
 static bool OnKeyPressBigLabel(TrackLayout& trk, GdkEventKey* event)
 {
-    if( event->keyval == GDK_Escape )
+    if( event->keyval == GDK_KEY_Escape )
         EditBigLabelTL::Instance().EndState(trk, false);
-    else if( event->keyval == GDK_Up || event->keyval == GDK_Down )
+    else if( event->keyval == GDK_KEY_Up || event->keyval == GDK_KEY_Down )
         EditBigLabelTL::Instance().EndState(trk, true);
     return true;
 }
@@ -727,7 +727,8 @@ void EditBigLabelTL::BeginState(TrackLayout& trk)
     ent.set_text(CurPointerStr(trk));
 
     // положение
-    Gtk::Requisition req = ent.size_request();
+    Gtk::Requisition req, nat_req;
+    ent.get_preferred_size(req, nat_req);
     Point sz(lct.Width() + req.height-lct.Height()+8, req.height);
     ent.set_size_request(sz.x, sz.y);
     ent.set_alignment(Gtk::ALIGN_CENTER);

@@ -209,7 +209,7 @@ void EditText::OnLeaveFocus(MEditorArea& edt_area)
 
 void EditText::OnKeyPressEvent(MEditorArea& edt_area, GdkEventKey* event)
 {
-    if( event->keyval == GDK_Escape )
+    if( event->keyval == GDK_KEY_Escape )
     {
         End(edt_area);
         return;

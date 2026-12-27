@@ -592,12 +592,12 @@ static Gtk::ResponseType Run(Gtk::Dialog& dlg, bool run_modal,
 
     g_object_ref (dialog);
 
-    was_modal = GTK_WINDOW (dialog)->modal;
+    was_modal = gtk_window_get_modal (GTK_WINDOW (dialog));
     //if (!was_modal)
     if (run_modal)
         gtk_window_set_modal (GTK_WINDOW (dialog), TRUE);
 
-    if (!GTK_WIDGET_VISIBLE (dialog))
+    if (!gtk_widget_get_visible (GTK_WIDGET (dialog)))
         gtk_widget_show (GTK_WIDGET (dialog));
 
     response_handler =
@@ -807,7 +807,7 @@ static void PostBuildOperation(const std::string& res, const std::string& dir_st
                 }
 
                 // * заново
-                dlg.set_markup(MakeMessageBoxTitle(OperationCompleted(es)));
+                gtk_message_dialog_set_markup(dlg.gobj(), MakeMessageBoxTitle(OperationCompleted(es)).c_str());
                 gtk_message_dialog_format_secondary_text(dlg.gobj(), 0); // убираем текст
             }
         }

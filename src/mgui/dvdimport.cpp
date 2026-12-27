@@ -289,7 +289,7 @@ static void OnSelectSource(ImportData& id)
     // :TODO: порой тупит и выдает "" (файл не выделен якобы)
     // Из-за этого errLbl может скрываться когда не надо
     Gtk::FileChooserWidget& fcw = id.srcChooser;
-    std::string dvd_path = fcw.get_filename().raw();
+    std::string dvd_path = fcw.get_filename();
 
     OpenDVD(dvd_path, id);
 }
@@ -364,7 +364,7 @@ static void OnVobActivate(const Gtk::TreePath& pth, ImportData& id)
 
 static void OnSelectDest(Gtk::FileChooserWidget& fcw, ImportData& id)
 {
-    id.destPath = fcw.get_filename().raw();
+    id.destPath = fcw.get_filename();
     SetCurPageComplete(id.ast, fs::is_directory(id.destPath));
 }
 
@@ -615,7 +615,7 @@ void ConstructImporter(ImportData& id)
                 view.signal_row_activated().connect(bb::bind(&OnVobActivate, _1, ref_id));
                 // нужно/нет
                 Gtk::CellRendererToggle& sel_rndr = *dynamic_cast<Gtk::CellRendererToggle*>(
-                    view.get_column(view.append_column_editable("", VF().selState) - 1)->get_first_cell_renderer());
+                    view.get_column(view.append_column_editable("", VF().selState) - 1)->get_first_cell());
                 sel_rndr.signal_toggled().connect(bb::bind(&OnSelVob, ref_id));
 
                 // имя

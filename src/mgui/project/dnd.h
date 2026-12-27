@@ -56,12 +56,12 @@ inline Gtk::TargetEntry MediaItemDnDTVTargetEntry()
 std::string UriListDnDType();
 typedef Glib::StringArrayHandle URIList;
 
-void AddUriListTarget(std::list<Gtk::TargetEntry>& targets);
+void AddUriListTarget(std::vector<Gtk::TargetEntry>& targets);
 
 //////////////////////////////////////////////////////////////////////////
 // DnD для URI
 
-typedef std::list<Gtk::TargetEntry> DnDTargetList;
+typedef std::vector<Gtk::TargetEntry> DnDTargetList;
 inline DnDTargetList& TextUriList()
 {
     static DnDTargetList list;

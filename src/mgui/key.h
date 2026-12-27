@@ -234,7 +234,7 @@ void HK<HKObject>::Append(Map& map, guint keyval, guint modifiers, const Functor
 template<typename HKObject>
 void CallHotKey(HKObject& obj, GdkEventKey* event)
 {
-    GdkKeymap* keymap = gdk_keymap_get_for_display(gdk_drawable_get_display(event->window));
+    GdkKeymap* keymap = gdk_keymap_get_for_display(gdk_window_get_display(event->window));
 
     typedef typename HK<HKObject>::Map Map;
     static Map map; // заполняется один раз

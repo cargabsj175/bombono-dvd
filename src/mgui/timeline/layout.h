@@ -99,7 +99,6 @@ class SquareButton: public Gtk::Button
     typedef Gtk::Button MyParent;
     public:
 
-    virtual void  on_size_request(Gtk::Requisition* requisition);
     virtual void  on_size_allocate(Gtk::Allocation& all);
 };
 

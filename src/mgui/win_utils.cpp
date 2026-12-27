@@ -150,13 +150,13 @@ CR::Color GetBorderColor(Gtk::Widget& wdg)
     return CR::ShadeColor(clr, 0.475);
 }
 
-void SetCursorForWdg(Gtk::Widget& wdg, Gdk::Cursor* curs)
+void SetCursorForWdg(Gtk::Widget& wdg, const Glib::RefPtr<Gdk::Cursor>& curs)
 {
     RefPtr<Gdk::Window> p_win = wdg.get_window();
     if( p_win )
     {
         if( curs )
-            p_win->set_cursor(*curs);
+            p_win->set_cursor(curs);
         else
             p_win->set_cursor();
     }
@@ -346,12 +346,12 @@ bool RunFileDialog(const char* title, bool open_file, Str::List& chosen_paths,
         {
             // :TRICKY: если на стеке создать, то повторного доступа к С++-оболочкам
             // потом не будет
-            Gtk::FileFilter& gff = NewManaged<Gtk::FileFilter>();
-            gff.set_name(ff.title);
+            Glib::RefPtr<Gtk::FileFilter> gff = Gtk::FileFilter::create();
+            gff->set_name(ff.title);
             boost_foreach( const std::string& glob_pat, ff.extPatLst )
             {
-                //gff.add_pattern(ext);
-                AddGlobFilter(gff, glob_pat);
+                //gff->add_pattern(ext);
+                AddGlobFilter(*gff, glob_pat);
             }
 
             dialog.add_filter(gff);
@@ -380,8 +380,8 @@ bool RunFileDialog(const char* title, bool open_file, Str::List& chosen_paths,
         {
             // приходиться перебором находить
             last_flt = 0;
-            Gtk::FileFilter* cur_ff = dialog.get_filter();
-            boost_foreach( const Gtk::FileFilter* ff, dialog.list_filters() )
+            Glib::RefPtr<Gtk::FileFilter> cur_ff = dialog.get_filter();
+            boost_foreach( const Glib::RefPtr<Gtk::FileFilter>& ff, dialog.list_filters() )
             {
                 if( cur_ff == ff )
                     break;

@@ -92,7 +92,7 @@ bool MediaStore::row_drop_possible_vfunc(const TreeModel::Path& dest, const Gtk:
 
     // 2
     bool can_drop = false;
-    if( dest.get_depth() == 1 )
+    if( dest.size() == 1 )
         can_drop = true;
     else
     {
@@ -109,7 +109,7 @@ bool ValidateMediaInsertionPos(Gtk::TreePath& brw_pth, bool want_ia)
     bool insert_after = false;
     if( !brw_pth.empty() )
     {
-        while( brw_pth.get_depth() > 1 )
+        while( brw_pth.size() > 1 )
         {
             insert_after = true;
             brw_pth.up();
@@ -455,7 +455,7 @@ static void RunBitrateCalc(VideoItem vi, Gtk::Dialog& dlg, ObjectBrowser& brw)
         for( int i=0; i<(int)ARR_SIZE(TransList); i++ )
         {
             DVDDims dd2 = Index2Dimension(i);
-            dim_cmb.append_text(PointToStr(DVDDimension(dd2)));
+            dim_cmb.append(PointToStr(DVDDimension(dd2)));
         }
         AppendWithLabel(bc_box, sg, dim_cmb, SMCLN_("Dimensions"));
         SetDims(bc, td.dd);
@@ -728,7 +728,7 @@ static void SetSubtitles(VideoItem vi, Gtk::Dialog& dlg)
     std::string enc_str;
     for( int i=0; std::getline(strm, enc_str); i++ )
     {
-        enc_cmb.append_text(enc_str);
+        enc_cmb.append(enc_str);
         if( dat.encoding == enc_str )
             enc_cmb.set_active(i);
     }

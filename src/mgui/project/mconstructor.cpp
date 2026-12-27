@@ -282,7 +282,7 @@ static void HookUpURLs()
     if( !is_init )
     {
         is_init = true;
-        gtk_about_dialog_set_url_hook(go_url_show, NULL, NULL);
+        // GTK3 removed gtk_about_dialog_set_url_hook(); default URL handling is used
     }
 }
 
@@ -795,7 +795,7 @@ ConstructorApp::ConstructorApp(): askSaveOnExit(true), isProjectChanged(false)
         for( int i = 0; i<dvdCNT; i++ )
         {
             std::string sz_str = ToSizeString(DVDTypeSize(DVDType(i)), true);
-            dvd_types.append_text("DVD " + sz_str);
+            dvd_types.append("DVD " + sz_str);
         }
         dvd_types.set_active(dvdFIVE);
         // обработчики

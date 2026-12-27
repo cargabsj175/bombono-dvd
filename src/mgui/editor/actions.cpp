@@ -402,7 +402,7 @@ bool Editor::Kit::on_drag_motion(const RefPtr<Gdk::DragContext>& context, int x,
     // :TRICKY: из-за невозможности узнать содержимое на этом этапе (не умею/не знаю как)
     // приходится определять источник таскания так
     bool from_media_browser = false;
-    boost_foreach( const std::string& str, context->get_targets() )
+    boost_foreach( const std::string& str, context->list_targets() )
         if( str == Project::MediaItemDnDTVType() )
         {
             from_media_browser = true;

@@ -60,7 +60,7 @@ MediaItem MenuStore::GetMedia(const Gtk::TreeIter& itr) const
 
 bool MenuStore::row_drop_possible_vfunc(const TreeModel::Path& dest, const Gtk::SelectionData& /*data*/) const
 {
-    return dest.get_depth() == 1;
+    return dest.size() == 1;
 }
 
 ///////////////////////////////
