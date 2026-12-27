@@ -38,8 +38,8 @@ Boyer-Moore algorithm code in src/mlib/sdk/memmem.h is licensed under docs/Pytho
 
 ### I. Requirements
 
-- gtk+           >= 2.8,- http://www.gtk.org/
-- gtkmm          >= 2.4,- http://www.gtkmm.org/
+- gtk+           >= 3.0,- http://www.gtk.org/
+- gtkmm          >= 3.0,- http://www.gtkmm.org/
 - SCons          >= 4.0,- http://www.scons.org/
 - Python         >= 3,- https://www.python.org/
 - mjpegtools     >= 1.8.0,- http://mjpeg.sourceforge.net/

@@ -22,7 +22,7 @@ BuildRequires:  boost-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  ffmpeg-devel
 BuildRequires:  gettext
-BuildRequires:  gtkmm24-devel
+BuildRequires:  gtkmm30-devel
 BuildRequires:  libdvdread-devel
 BuildRequires:  libstdc++-devel
 BuildRequires:  libxml++-devel
@@ -36,9 +36,9 @@ Requires:       ffmpeg
 Requires:       mjpegtools
 #Suggests:      totem, gvfs, scons, twolame
 
-Requires(posttrans):    gtk2
+Requires(posttrans):    gtk3
 Requires(post):         desktop-file-utils
-Requires(postun):       desktop-file-utils gtk2
+Requires(postun):       desktop-file-utils gtk3
 
 %global  boost_flags \\\
     -DBOOST_SYSTEM_NO_DEPRECATED -DBOOST_FILESYSTEM_VERSION=2
