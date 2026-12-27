@@ -18,6 +18,7 @@
 - **build:** remove gtkversion.h include
 - **build:** update packaging metadata and README requirements to gtk3/gtkmm3
 - Update `APROJECT_VERSION` to 2.0.0
+- Fix dangling GLib list handles from `std::vector` returns in gtkmm3
 
 ## [1.2.5] - 2026-12-27
 
