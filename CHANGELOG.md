@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.0.0] - 2026-12-27
+
+### Breaking changes
+
+- Port the GUI from GTK2 / gtkmm-2.4 to GTK3 / gtkmm-3.0 (requires GTK3 >= 3.0)
+
+### Build system & GUI port
+
+- **build:** require gtkmm-3.0 instead of gtkmm-2.4
+- **build:** adjust RefPtr usage for gtkmm3
+- **build:** port ComboBoxEntryText widget to GTK3
+- **build:** port tooltips to GTK3 widget API
+- **build:** replace expose event handlers with draw/Cairo
+- **build:** adapt APIs to gtkmm3
+- **build:** use StyleContext and update mconstructor
+- **build:** remove gtkversion.h include
+- **build:** update packaging metadata and README requirements to gtk3/gtkmm3
+- Update `APROJECT_VERSION` to 2.0.0
+
 ## [1.2.5] - 2026-12-27
 
 ### Build system & dependencies

@@ -32,7 +32,7 @@
 #include <boost/filesystem/directory.hpp>
 
 
-const char* APROJECT_VERSION = "1.2.4";
+const char* APROJECT_VERSION = "2.0.0";
 
 namespace Project
 {
